@@ -51,7 +51,7 @@ declare namespace jasmine {
 }
 
 /**
- * This customization of the default jasmin boot.js exposes an 'startJasmine' function
+ * This customization of the default jasmine boot.js exposes an 'startJasmine' function
  * by which the 'main' es2015 test module can begin execution of the suite
  * of tests that have asynchronously loaded onto the page.
  * The default 'boot' expects that every test spec has loaded synchronously
@@ -130,25 +130,27 @@ namespace littleware {
     }
 
     /**
-   * ## Reporters
-   * The `HtmlReporter` builds all of the HTML UI for the runner page. This reporter paints the dots, stars, and x's for specs, as well as all spec names and all failures (if any).
-   */
+     * ## Reporters
+     * The `HtmlReporter` builds all of the HTML UI for the runner page. This reporter paints the dots, stars, and x's for specs, as well as all spec names and all failures (if any).
+     */
     const htmlReporter = new (jasmine.HtmlReporter as any)({
       env,
       navigateWithNewParam(key, value) { return queryString.navigateWithNewParam(key, value); },
       addToExistingQueryString(key, value) { return queryString.fullStringWithNewParam(key, value); },
       getContainer() { return document.body; },
-      createElement() { return document.createElement.apply(document, arguments); },
-      createTextNode() { return document.createTextNode.apply(document, arguments); },
+      createElement(tagName: string, options?: ElementCreationOptions) {
+        return document.createElement(tagName, options);
+      },
+      createTextNode(data: string) { return document.createTextNode(data); },
       timer: new jasmine.Timer(),
       filterSpecs,
     });
 
     /**
-   * The `jsApiReporter` also receives spec results,
-   * and is used by any environment that needs to
-   * extract the resultsfrom JavaScript.
-   */
+     * The `jsApiReporter` also receives spec results,
+     * and is used by any environment that needs to
+     * extract the resultsfrom JavaScript.
+     */
     env.addReporter(jasmineInterface.jsApiReporter);
     env.addReporter(htmlReporter as jasmine.CustomReporter);
 

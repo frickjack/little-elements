@@ -28,7 +28,7 @@ AppContext.get().then(
 
 export async function getLoader(): Promise<SimpleLoader> {
   return AppContext.get().then(
-    (cx) => cx.getProvider(providerName),
+    (cx) => cx.getProvider<SimpleLoader>(providerName),
   ).then(
     (provider: Provider<SimpleLoader>) => provider.get(),
   );

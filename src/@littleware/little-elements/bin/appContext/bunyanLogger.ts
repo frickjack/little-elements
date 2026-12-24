@@ -28,7 +28,7 @@ AppContext.get().then(
 
 export async function getLogger(): Promise<Logger> {
   return AppContext.get().then(
-    (cx) => cx.getProvider(providerName),
+    (cx) => cx.getProvider<Logger>(providerName),
   ).then(
     (provider: Provider<Logger>) => provider.get(),
   );

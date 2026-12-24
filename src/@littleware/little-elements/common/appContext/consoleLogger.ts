@@ -9,7 +9,7 @@ const warnLevel = 4;
 const errorLevel = 5;
 const fatalLevel = 6;
 
-export function strToLevel(levelStr) {
+export function strToLevel(levelStr: string) {
   const key = (levelStr || 'info').toLowerCase();
   switch (key) {
     case 'fatal':
@@ -92,7 +92,7 @@ AppContext.get().then(
 
 export async function getLogger(): Promise<Logger> {
   return AppContext.get().then(
-    (cx) => cx.getProvider(ConsoleLogger.providerName),
+    (cx) => cx.getProvider<Logger>(ConsoleLogger.providerName),
   ).then(
     (provider: Provider<Logger>) => provider.get(),
   );

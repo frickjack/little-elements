@@ -8,7 +8,7 @@ export const links = html`
 
 /**
  * see https://www.smashingmagazine.com/2014/07/bem-methodology-for-small-projects/ 
- * see Notes/explanation/littleUX.md
+ * see Notes/Areas/explanation/littleUX.md
  * 
  * TODO: add rules for <code>/<pre> blocks, mono font
  */
