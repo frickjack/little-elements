@@ -1,4 +1,5 @@
-import SecretsManager = require('aws-sdk/clients/secretsmanager.js');
+import AWS_client_secrets_manager = require('@aws-sdk/client-secrets-manager');
+import SecretsManager = AWS_client_secrets_manager.SecretsManager;
 import { createLogger } from 'bunyan';
 import fs = require('fs');
 import os = require('os');

@@ -10,7 +10,7 @@ describe('the lw-auth-control custom element', () => {
     expect(true).toBe(true);
   });
 
-  it('Can render an lw-auth-control', async (done) => {
+  it('Can render an lw-auth-control', async () => {
     const stage = getStage('authcontrol1', 'LittleAuthController');
     // TODO - mock out the fetch api that the controller uses
     const control = document.createElement('lw-auth-control') as LittleAuthController;
@@ -27,6 +27,5 @@ describe('the lw-auth-control custom element', () => {
     await state.changeState(stateKey, () => newUserInfo(testUser));
     await sleep(100); // wait for state to propogate
     expect(ui.user).toBe(testUser);
-    done();
   });
 });

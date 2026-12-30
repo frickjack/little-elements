@@ -56,13 +56,13 @@ class PureDropdown {
     ddm._menu.setAttribute('aria-hidden', 'true');
     [].forEach.call(
       ddm._menu.querySelectorAll('li'),
-      (el) => {
+      (el: Element) => {
         el.setAttribute(ARIA_ROLE, 'presentation');
       },
     );
     [].forEach.call(
       ddm._menu.querySelectorAll('a'),
-      (el) => {
+      (el: Element) => {
         el.setAttribute(ARIA_ROLE, 'menuitem');
       },
     );

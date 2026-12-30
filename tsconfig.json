@@ -2,7 +2,7 @@
     "compilerOptions": {
         // for lit-element decorators
         "experimentalDecorators": true,
-        //noImplicitAny: true,
+        "noImplicitAny": false,
         "target": "ESNEXT",
         "sourceMap": true,
         "declaration": true,

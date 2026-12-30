@@ -110,7 +110,7 @@ AppContext.get().then(
 
 export async function getSharedState(): Promise<SharedState> {
   return AppContext.get().then(
-    (cx) => cx.getProvider(SharedState.providerName),
+    (cx) => cx.getProvider<SharedState>(SharedState.providerName),
   ).then(
     (provider: Provider<SharedState>) => provider.get(),
   );

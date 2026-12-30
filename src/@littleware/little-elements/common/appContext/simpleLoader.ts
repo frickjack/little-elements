@@ -9,7 +9,7 @@ export interface SimpleLoader {
 
 export async function getLoader(): Promise<SimpleLoader> {
   return AppContext.get().then(
-    (cx) => cx.getProvider(aliasName),
+    (cx) => cx.getProvider<SimpleLoader>(aliasName),
   ).then(
     (provider: Provider<SimpleLoader>) => provider.get(),
   );

@@ -35,21 +35,30 @@ Utilities for testing little web components with jasmine and karmajs.
 
 ## TOC
 
+This [bLog](https://fortelabs.com/blog/para/) explains the PARA method for
+organizing information: project, area, resource, and archive.
+Our `Archives/` folder has `Completed/` and `Abandoned/` sub-folders, and the
+`Projects/` folder has `Planning/` and `Active/` sub-folders.
+
 See [this site](https://documentation.divio.com/introduction/) for an introduction to the different types of documentation (explanation, how-to, tutorial, reference).
 
-### Explanation
+### [Areas](./Notes/Areas)
 
-* the [little server](./Notes/explanation/littleServerAndLambda.md) provides a simple [expressjs](https://expressjs.com) server for locally serving web apps to clients and running server side express routers
-* [executable test plans](./Notes/explanation/executableTestPlans.md) provide a framework for specifying, running, reporting from, and automating test plans that begin as instructions to for manual testing
-* [async toolbox](./Notes/explanation/asyncToolbox.md) pattern for javascript
+#### [tutorials](./Notes/Areas/tutorial)
 
-### How-to
+#### [explanation](./Notes/Areas/explanation)
 
-* [dev-test](Notes/howto/devTest.md)
+* the [little server](./Notes/Areas/explanation/littleServerAndLambda.md) provides a simple [expressjs](https://expressjs.com) server for locally serving web apps to clients and running server side express routers
+* [executable test plans](./Notes/Areas/explanation/executableTestPlans.md) provide a framework for specifying, running, reporting from, and automating test plans that begin as instructions to for manual testing
+* [async toolbox](./Notes/Areas/explanation/asyncToolbox.md) pattern for javascript
+
+#### [how-tos](./Notes/Areas/howto)
+
+* [dev-test](Notes/Areas/howto/devTest.md)
 
 ### Tutorials
 
 ### Reference
 
-* [release notes](Notes/reference/releaseNotes.md)
+* [release notes](Notes/Areas/reference/releaseNotes.md)
 
