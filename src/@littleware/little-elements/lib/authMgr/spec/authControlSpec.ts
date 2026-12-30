@@ -1,9 +1,9 @@
+import AppContext from '../../../common/appContext/appContext.js';
 import { getSharedState } from '../../../common/appContext/sharedState.js';
 import { sleep } from '../../../common/mutexHelper.js';
 import { getStage } from '../../test/util.js';
 import { LittleAuthController } from '../authControl.js';
-
-import { LittleAuthUI, newUserInfo, stateKey } from '../authUi.js';
+import { LittleAuthUI, newUserInfo, providerName as uiProviderName, stateKey } from '../authUi.js';
 
 describe('the lw-auth-control custom element', () => {
   it('Can dance', () => {
@@ -11,6 +11,7 @@ describe('the lw-auth-control custom element', () => {
   });
 
   it('Can render an lw-auth-control', async () => {
+    const uiProvider = await AppContext.get().then(cx => cx.getProvider(uiProviderName));
     const stage = getStage('authcontrol1', 'LittleAuthController');
     // TODO - mock out the fetch api that the controller uses
     const control = document.createElement('lw-auth-control') as LittleAuthController;
@@ -26,10 +27,7 @@ describe('the lw-auth-control custom element', () => {
     const state = await getSharedState();
     const testUser = 'testUser';
     await state.changeState(stateKey, () => newUserInfo(testUser));
-    if (false) {
-      // this test is flaky
-      await sleep(100); // wait for state to propagate
-      expect(ui.user).toBe(testUser);
-    }
+    await sleep(100); // wait for state to propagate
+    expect(ui.user).toBe(testUser);
   });
 });
