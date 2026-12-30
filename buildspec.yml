@@ -99,7 +99,7 @@ phases:
 
             NPMRC="$(mktemp)"
             chmod 600 "$NPMRC"
-            printf '//registry.npmjs.org/:_authToken=%s\n' "$NPM_TOKEN" > "$NPMRC"
+            printf '//registry.npmjs.org/:_authToken=%s\n' "$(jq -e -r .token <<< "$NPM_TOKEN")" > "$NPMRC"
             unset GITHUB_TOKEN NPM_TOKEN
             set -x
             trap 'rm -f "$NPMRC"' EXIT
