@@ -1,4 +1,4 @@
-# TL;DR
+# Dev-Test TL;DR
 
 Howto design, develop, test, document, deploy
 
@@ -17,6 +17,13 @@ src/@module-group/module/
 * `common` - compiled into the `./commonjs/common/` folder as commonjs modules, and also `./web/common/` as es2015 modules
 * `lib` - compiled into `./web/lib/`
 * `site` - html, nunjucks templates, and other web content compiled into `./site`
+
+## Local Server
+
+Run `npm run start` to launch a local web server at http://localhost:3000/
+* http://localhost:3000/modules/@littleware/little-elements/web/common/index.html
+* http://localhost:3000/modules/@littleware/little-elements/web/lib/index.html
+* http://localhost:3000/admin/hello
 
 ## Repository Management
 

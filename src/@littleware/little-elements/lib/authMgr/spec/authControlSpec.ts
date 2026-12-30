@@ -22,10 +22,11 @@ describe('the lw-auth-control custom element', () => {
     await sleep(1000);
     expect(stage.querySelectorAll('lw-auth-control').length).toBe(1);
     expect(stage.querySelectorAll('lw-auth-ui').length).toBe(1);
+    expect(ui.user).toBe("anonymous");
     const state = await getSharedState();
     const testUser = 'testUser';
     await state.changeState(stateKey, () => newUserInfo(testUser));
-    await sleep(100); // wait for state to propogate
+    await sleep(100); // wait for state to propagate
     expect(ui.user).toBe(testUser);
   });
 });
