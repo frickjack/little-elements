@@ -2,22 +2,29 @@
 version: 0.2
 
 env:
+  shell: bash
   variables:
     LITTLE_INTERACTIVE: "false"
+  parameter-store:
+    NPM_TOKEN: "/aws/reference/secretsmanager/applications/cicd/cell0/dev/npmjs-token"
+    GITHUB_TOKEN: "dev.cicd.main.active.github-token"
 phases:
   install:
     runtime-versions:
       nodejs: 26
     commands:
-      - echo "Entered the install phase - jq already installed ..."
-      - pip install yq --upgrade
-      #- apt-get update -y
-      #- apt-get install -y jq
+      - |
+        (
+          unset GITHUB_TOKEN NPM_TOKEN
+          echo "Entered the install phase - jq already installed ..."
+          pip install yq --upgrade
+        )
   pre_build:
     commands:
       - |
         (
           set -eux
+          unset GITHUB_TOKEN NPM_TOKEN
           echo "HOME is $HOME, CODEBUILD_SRC_DIR is $CODEBUILD_SRC_DIR, CODEBUILD_SRC_DIR_HELPERS is $CODEBUILD_SRC_DIR_HELPERS, pwd is $(pwd)"
           mkdir -p "$HOME/.aws"; /bin/echo -e "[default]\nregion = ${AWS_REGION}\noutput = json\ncredential_source = Ec2InstanceMetadata\n" | tee "$HOME/.aws/config"
           npm ci
@@ -30,6 +37,7 @@ phases:
       - |
         (
           set -ex
+          unset GITHUB_TOKEN NPM_TOKEN
           BUILD_TYPE="MANUAL"
           if [ -n "$CODEBUILD_WEBHOOK_TRIGGER" ]; then
             BUILD_TYPE="$(echo "$CODEBUILD_WEBHOOK_TRIGGER" | awk -F / '{ print $1 }')"
@@ -44,6 +52,7 @@ phases:
           # eslint busted - npm run lint
           npm audit --omit dev --audit-level=high
           npm run test
+          # playwright install is a fat download
           npx playwright install
           npm run browser-test
         )
@@ -51,7 +60,7 @@ phases:
     commands:
       - |
         (
-          set -ex
+          set -e
           if [ "$CODEBUILD_BUILD_SUCCEEDING" = 0 ]; then
               # post_build stage always runs - other stages do not run on failure
               echo "build failed, skipping post_build"
@@ -81,23 +90,9 @@ phases:
           
           if test -n "$TAG_NAME"; then
             echo "Configuring Git authentication..."
-            # Avoid xtrace leaking the token while retrieving and configuring it.
-            set +x
-            GITHUB_TOKEN="$(aws ssm get-parameter \
-              --name "dev.cicd.main.active.github-token" \
-              --with-decryption \
-              --query 'Parameter.Value' \
-              --output text \
-              --region "$AWS_REGION")"
             REPO_URL="$(git config --get remote.origin.url | sed 's|https://||')"
             git remote set-url origin "https://${GITHUB_TOKEN}@${REPO_URL}"
 
-            NPM_TOKEN="$(aws secretsmanager get-secret-value \
-              --secret-id "applications/cicd/cell0/dev/npmjs-token" \
-              --query 'SecretString' \
-              --output text \
-              --region "$AWS_REGION" \
-              | jq -e -r '.token')"
             NPMRC="$(mktemp)"
             chmod 600 "$NPMRC"
             printf '//registry.npmjs.org/:_authToken=%s\n' "$NPM_TOKEN" > "$NPMRC"

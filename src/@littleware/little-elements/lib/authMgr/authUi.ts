@@ -75,12 +75,12 @@ export class LittleAuthUI extends HTMLElement {
   }
 
   /**
-     * Can set to NOOP if you do not want the element
-     * to udpate on shared state change - for testing
-     * or whatever.
-     *
-     * @param ev
-     */
+   * Can set to NOOP if you do not want the element
+   * to udpate on shared state change - for testing
+   * or whatever.
+   *
+   * @param ev
+   */
   public listener = (ev: StateEvent) => {
     this.user = (ev.data.new as UserInfo).email;
   };
