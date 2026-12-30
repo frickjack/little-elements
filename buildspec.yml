@@ -51,10 +51,14 @@ phases:
           npm run build
           # eslint busted - npm run lint
           npm audit --omit dev --audit-level=high
-          npm run test
-          # playwright install is a fat download
-          npx playwright install
-          npm run browser-test
+          if [ "$CODEBUILD_WEBHOOK_EVENT" = "PULL_REQUEST_MERGED" ]; then
+            echo "Skipping tests for merged pull request"
+          else
+            npm run test
+            # playwright install is a fat download
+            npx playwright install
+            npm run browser-test
+          fi
         )
   post_build:
     commands:
