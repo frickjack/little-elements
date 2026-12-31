@@ -37,7 +37,7 @@ export function interactive(instructions: string): Promise<Result> {
 }
 
 const lambdaNotInteractive = () => {
-  expect(!!'skipping interactive test').toBe(true);
+  expect(true).toBe(true);
 };
 
 /**

@@ -36,11 +36,11 @@ export function getStage(id?: string, title?: string): Element {
  * Little helper to kick off the test runner
  * of the underlying platform.  Assumes
  * either Karma runtime or
- * jasmine brower runtime (via littleJasmineBoot).
+ * jasmine browser runtime (via littleJasmineBoot).
  */
 export function startTest() {
   // see styleGuide/shell/basicShell.html.njk
-  const shellPromise = globalThis.littleShell ? globalThis.littleShell.clear() as Promise<string> : Promise.resolve('ok');
+  const shellPromise = (globalThis as any).littleShell ? (globalThis as any).littleShell.clear() as Promise<string> : Promise.resolve('ok');
 
   shellPromise.then(
     () => {

@@ -7,12 +7,12 @@ import { Provider } from '../provider.js';
 import AppContext from './appContext.js';
 
 export interface Logger {
-  fatal(info: any, msg?: string);
-  error(info: any, msg?: string);
-  warn(info: any, msg?: string);
-  info(info: any, msg?: string);
-  debug(info: any, msg?: string);
-  trace(info: any, msg?: string);
+  fatal(info: any, msg?: string): void;
+  error(info: any, msg?: string): void;
+  warn(info: any, msg?: string): void;
+  info(info: any, msg?: string): void;
+  debug(info: any, msg?: string): void;
+  trace(info: any, msg?: string): void;
 }
 
 export const configKey = 'littleware/logging';
@@ -20,7 +20,7 @@ export const aliasName = 'alias/littleware/little-elements/common/appContext/Log
 
 export async function getLogger(): Promise<Logger> {
   return AppContext.get().then(
-    (cx) => cx.getProvider(aliasName),
+    (cx) => cx.getProvider<Logger>(aliasName),
   ).then(
     (provider: Provider<Logger>) => provider.get(),
   );

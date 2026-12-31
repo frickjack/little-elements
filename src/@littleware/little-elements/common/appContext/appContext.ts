@@ -112,13 +112,13 @@ export class AppContext {
   public config: AppContextConfig;
 
   /**
-     * Trigger context launch - invoke once
-     * from main().
-     *
-     * @returns a list of tools that
-     * are required by registered providers, but
-     * unbound.
-     */
+   * Trigger context launch - invoke once
+   * from main().
+   *
+   * @returns a list of tools that
+   * are required by registered providers, but
+   * unbound.
+   */
   public start: () => Promise<string[]> = once(
     async () => {
       const configList: Dictionary<Dictionary<any>>[] = await pmap(
@@ -167,35 +167,35 @@ export class AppContext {
   private startBarrier = new Barrier<string[]>();
 
   /**
-     * Constructor takes an immutable configuration
-     */
+   * Constructor takes an immutable configuration
+   */
   constructor(config: AppContextConfig) {
     this.config = { ...config };
   }
 
   /**
-     * Register a new provider.
-     * A provider's factory specifies the dependencies (toolbox)
-     * it wants injected.  A tool dependency must start with
-     * driver/, alias/, or config/ - where config/ translates
-     * into a call to context.getConfig
-     *
-     * @param keyIn automatically prepended with "driver/" if not already
-     * @param toolKeys map from global key (driver/, alias/, or config/)
-     *           to the internal key passed to the tool factory
-     * @param lambda
-     */
+   * Register a new provider.
+   * A provider's factory specifies the dependencies (toolbox)
+   * it wants injected.  A tool dependency must start with
+   * driver/, alias/, or config/ - where config/ translates
+   * into a call to context.getConfig
+   *
+   * @param keyIn automatically prepended with "driver/" if not already
+   * @param toolKeys map from global key (driver/, alias/, or config/)
+   *           to the internal key passed to the tool factory
+   * @param lambda
+   */
   public putProvider(keyIn: string, toolKeys: Dictionary<string>, lambda: ToolFactory<any>) {
     const key = keyIn.replace(/^\/*(driver\/+)*/, 'driver/');
     this.putProviderOrAlias(key, toolKeys, lambda);
   }
 
   /**
-     * Register a lambda to run at startup
-     *
-     * @param toolKeys to inject into lambda - alias to rawKey
-     * @param lambda
-     */
+   * Register a lambda to run at startup
+   *
+   * @param toolKeys to inject into lambda - alias to rawKey
+   * @param lambda
+   */
   public onStart<T>(toolKeys: Dictionary<string>, lambda: (ToolBox) => T | Promise<T>): Promise<T> {
     return this.startBarrier.wait().then(
       () => this.fillToolBox(toolKeys).then((toolBox) => lambda(toolBox)),
@@ -203,11 +203,11 @@ export class AppContext {
   }
 
   /**
-     * Register a new provider.
-     *
-     * @param alias automatically prepended with "alias/" if not already
-     * @param driverName automatically prepended with "driver/" if not already
-     */
+   * Register a new provider.
+   *
+   * @param alias automatically prepended with "alias/" if not already
+   * @param driverName automatically prepended with "driver/" if not already
+   */
   public putAlias(alias: string, driverName: string) {
     const key = alias.replace(/^\/*(alias\/+)*/, 'alias/');
     const tools = { driver: driverName };
@@ -217,9 +217,8 @@ export class AppContext {
   }
 
   /**
-     *
-     * @param key must start with driver/, alias/, or config/
-     */
+   * @param key must start with driver/, alias/, or config/
+   */
   public getProvider<T>(key: string): Promise<Provider<T>> {
     return this.startBarrier.wait().then(
       () => {
@@ -241,18 +240,18 @@ export class AppContext {
   }
 
   /**
-     * Put a default configuration into the context.
-     * Note that config overrides loaded at runtime
-     * overwrite a default put into the context.
-     * This method is intended for use by modules that
-     * want to register default configuration at
-     * startup time.  Multiple calls to putDeafultConfig
-     * with the same key call Object.assign() to augment
-     * the previous value.
-     *
-     * @param contextIn
-     * @param key
-     */
+   * Put a default configuration into the context.
+   * Note that config overrides loaded at runtime
+   * overwrite a default put into the context.
+   * This method is intended for use by modules that
+   * want to register default configuration at
+   * startup time.  Multiple calls to putDeafultConfig
+   * with the same key call Object.assign() to augment
+   * the previous value.
+   *
+   * @param contextIn
+   * @param key
+   */
   public putDefaultConfig(key: string, value: Dictionary<any>): void {
     const configKey = key.replace(/^config\//, '');
     const providerKey = `config/${configKey}`;
@@ -287,9 +286,9 @@ export class AppContext {
   }
 
   /**
-     * Load the remote configuration specified
-     * by the constructor injected properties
-     */
+   * Load the remote configuration specified
+   * by the constructor injected properties
+   */
   private init(): Promise<void> {
     return Promise.resolve();
   }

@@ -82,7 +82,7 @@ AppContext.get().then(
 
 export async function getBus(): Promise<EventBus> {
   return AppContext.get().then(
-    (cx) => cx.getProvider(EventBus.providerName),
+    (cx) => cx.getProvider<EventBus>(EventBus.providerName),
   ).then(
     (provider: Provider<EventBus>) => provider.get(),
   );

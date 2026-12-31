@@ -1,5 +1,5 @@
-import fs = require('fs');
-import nodeFetch = require('node-fetch');
+import * as fs from 'fs';
+import fetch from 'node-fetch';
 
 import AppContext, { Dictionary } from '../../common/appContext/appContext.js';
 import { aliasName, SimpleLoader } from '../../common/appContext/simpleLoader.js';
@@ -8,7 +8,7 @@ import { Provider, singletonProvider } from '../../common/provider.js';
 /**
  * Simple loader for loading local files or fetching
  * from the network.
- * TODO: enhance to laod command line flags and environment
+ * TODO: enhance to load command line flags and environment
  *       variables.
  *
  * @param path treated as simple path if does not start with
@@ -17,7 +17,7 @@ import { Provider, singletonProvider } from '../../common/provider.js';
  */
 export function loadConfig(path: string): Promise<Dictionary<any>> {
   if (path.match(/^https?:\/\/(.+)$/)) {
-    return nodeFetch(path).then((res) => res.json());
+    return fetch(path).then((res) => res.json());
   }
   return new Promise(
     (resolve, reject) => {
@@ -52,7 +52,7 @@ AppContext.get().then(
 
 export async function getLoader(): Promise<SimpleLoader> {
   return AppContext.get().then(
-    (cx) => cx.getProvider(providerName),
+    (cx) => cx.getProvider<SimpleLoader>(providerName),
   ).then(
     (provider: Provider<SimpleLoader>) => provider.get(),
   );

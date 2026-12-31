@@ -4,10 +4,6 @@ Dev-test helpers for `nodejs`.
 
 ### Overview
 
-### gulpHelper
-
-A base set of gulp tasks suitable for importing into similarly structured typescript projects.  The `gulpHelper` includes rules for compiling `nunjucks` templates, compiling typescript code to both `commonjs` and `es2015` modules, and staging web content for deployment as a static website.
-
 ### testHelper
 
 Helpers for integrating manual and automated tests.

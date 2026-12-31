@@ -21,8 +21,8 @@ const configKey = 'littleware/lib/authMgr/controller';
 
 export class Controller {
   /**
-     * Controller factory enforces singleton
-     */
+   * Controller factory enforces singleton
+   */
   public static startController: () => Promise<Controller> = once(
     async () => new Promise(
       (resolve) => {
@@ -67,9 +67,9 @@ export class Controller {
   }
 
   /**
-     * Fetch UserInfo from the config.userInfoEndpoint,
-     * return anonymousUserInfo on failure to fetch
-     */
+   * Fetch UserInfo from the config.userInfoEndpoint,
+   * return anonymousUserInfo on failure to fetch
+   */
   public async fetchUserInfo(): Promise<UserInfo> {
     const info = await fetch(
       this.tools.config.userInfoEndpoint,
@@ -84,9 +84,9 @@ export class Controller {
   }
 
   /**
-     * Fetch the latest user info, and update the shared state
-     * if necessary
-     */
+   * Fetch the latest user info, and update the shared state
+   * if necessary
+   */
   public async updateUserInfo(): Promise<UserInfo> {
     const result = await this.tools.state.changeState(authStateKey,
       async (oldInfo: UserInfo) => {
@@ -101,11 +101,11 @@ export class Controller {
   }
 
   /**
-     * Handle the login/logout statemachine:
-     * #authmgr/login, #authmgr/logout, #authmgr/loginresult, #authmgr/userinfo
-     *
-     * @param ev
-     */
+   * Handle the login/logout statemachine:
+   * #authmgr/login, #authmgr/logout, #authmgr/loginresult, #authmgr/userinfo
+   *
+   * @param ev
+   */
   public navEventHandler: StateListener = (ev: StateEvent) => {
     const hashPath = (ev.data.new as HistoryState).hashPath || '';
     let redirect = ''; // no redirect by default

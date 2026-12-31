@@ -104,7 +104,7 @@ function backoffProxy<T>(
   ...args: any[]
 ): Promise<T> {
   const next = it.next();
-  const action = sleep(next.value).then(() => lambda.apply(this, args));
+  const action = sleep(next.value).then(() => lambda(...args));
   if (next.done) {
     return action;
   }

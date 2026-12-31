@@ -1,5 +1,5 @@
 import express = require('express');
-import fetch = require('node-fetch');
+import fetch from 'node-fetch';
 
 import * as helloHelper from '../helloHandler.js';
 
@@ -32,7 +32,7 @@ describe('hello express handler', () => {
       (r) => r.json(),
     ).then(
       (info) => {
-        expect(info.message).toBe('hello there!');
+        expect((info as { message: string }).message).toBe('hello there!');
         done();
       },
     ).catch(done.fail);
