@@ -76,13 +76,14 @@ export class LittleAuthUI extends HTMLElement {
 
   /**
    * Can set to NOOP if you do not want the element
-   * to udpate on shared state change - for testing
+   * to update on shared state change - for testing
    * or whatever.
    *
    * @param ev
    */
   public listener = (ev: StateEvent) => {
-    this.user = (ev.data.new as UserInfo).email;
+    const info = ev.data.new as UserInfo;
+    this.user = info.email || anonymousUserInfo.email;
   };
 
   public connectedCallback(): void {
@@ -97,7 +98,7 @@ export class LittleAuthUI extends HTMLElement {
     tools.state.removeListener(stateKey, this.listener);
   }
 
-  // Render element DOM by returning a `lit-html` template.
+  // Render element DOM addming/removing login/logout menus
   public render() {
     if (this.user && this.user !== 'anonymous') {
       if (this.loginMenu.parentElement) {

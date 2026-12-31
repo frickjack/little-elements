@@ -11,23 +11,30 @@ describe('the lw-auth-control custom element', () => {
   });
 
   it('Can render an lw-auth-control', async () => {
-    const uiProvider = await AppContext.get().then(cx => cx.getProvider(uiProviderName));
+    // make sure lw-auth-ui web-component is registered
+    const cx = await AppContext.get();
+    await cx.getProvider(uiProviderName);
+    await window.customElements.whenDefined('lw-auth-ui');
+
     const stage = getStage('authcontrol1', 'LittleAuthController');
-    // TODO - mock out the fetch api that the controller uses
-    const control = document.createElement('lw-auth-control') as LittleAuthController;
     const ui = document.createElement('lw-auth-ui') as LittleAuthUI;
-    // 6 degrees === 1 minute
-    stage.appendChild(control);
     stage.appendChild(ui);
     // Give browser chance to render
-    await sleep(1000);
-    expect(stage.querySelectorAll('lw-auth-control').length).toBe(1);
+    await sleep(100);
     expect(stage.querySelectorAll('lw-auth-ui').length).toBe(1);
-    expect(ui.user).toBe("anonymous");
+
+    // Test state-changes before putting the controller onto the page
     const state = await getSharedState();
+    expect(ui.user).toBe("anonymous");
     const testUser = 'testUser';
     await state.changeState(stateKey, () => newUserInfo(testUser));
     await sleep(100); // wait for state to propagate
     expect(ui.user).toBe(testUser);
+
+    // TODO - mock out the fetch api that the controller uses
+    await window.customElements.whenDefined('lw-auth-control');
+    const control = document.createElement('lw-auth-control') as LittleAuthController;
+    stage.appendChild(control);
+    expect(stage.querySelectorAll('lw-auth-control').length).toBe(1);
   });
 });

@@ -26,6 +26,7 @@ phases:
           set -eux
           unset GITHUB_TOKEN NPM_TOKEN
           echo "HOME is $HOME, CODEBUILD_SRC_DIR is $CODEBUILD_SRC_DIR, CODEBUILD_SRC_DIR_HELPERS is $CODEBUILD_SRC_DIR_HELPERS, pwd is $(pwd)"
+          echo "npm --version: $(npm --version)"
           mkdir -p "$HOME/.aws"; /bin/echo -e "[default]\nregion = ${AWS_REGION}\noutput = json\ncredential_source = Ec2InstanceMetadata\n" | tee "$HOME/.aws/config"
           npm ci
           # Sets required Git identity configs to prevent commit/tag errors
@@ -110,9 +111,9 @@ phases:
             jq --arg TAG_NAME "$TAG_NAME" -r '.version = $TAG_NAME' < package.json | tee package.json.new
             mv package.json.new package.json
             if [ "$BRANCH_NAME" = "dev" ]; then
-              npm publish . --userconfig "$NPMRC" --access public --tag cicd
+              npm stage publish . --userconfig "$NPMRC" --access public --tag cicd
             else
-              npm publish . --userconfig "$NPMRC" --access public
+              npm stage publish . --userconfig "$NPMRC" --access public
             fi
           else
             echo "not tagging on branch $BRANCH_NAME"
